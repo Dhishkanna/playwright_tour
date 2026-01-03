@@ -1,0 +1,50 @@
+import re
+from playwright.sync_api import Page, expect
+
+
+def test_example(page: Page) -> None:
+    page.get_by_role("navigation").get_by_role("link", name="Home").click()
+    page.get_by_role("button", name="🚐 Book Now").click()
+    page.get_by_role("button", name="Choose date").click()
+    page.get_by_role("button", name="Next month").click()
+    page.get_by_role("button", name="Next month").click()
+    page.get_by_role("gridcell", name="30").click()
+    page.get_by_role("button", name="Book Now").click()
+    page.get_by_role("button", name="View Seats").click()
+    page.locator("label").filter(has_text=re.compile(r"^3$")).click()
+    page.get_by_role("checkbox", name="4", exact=True).check()
+    page.locator("label").filter(has_text=re.compile(r"^7$")).click()
+    page.get_by_role("textbox", name="Enter Your Mobile Number *").click()
+    page.get_by_role("textbox", name="Enter Your Mobile Number *").click()
+    page.get_by_role("textbox", name="Enter Your Mobile Number *").click()
+    page.get_by_role("textbox", name="Enter Your Mobile Number *").fill("8124302587")
+    page.get_by_role("textbox", name="Enter Your Email").click()
+    page.get_by_role("textbox", name="Enter Your Email").fill("dhineshkumar3797@gmail.com")
+    page.locator("select[name=\"proof\"]").select_option("aadhar")
+    page.get_by_role("textbox", name="Enter Your ID Proof Number *").click()
+    page.get_by_role("textbox", name="Enter Your ID Proof Number *").fill("7896541236998")
+    page.get_by_role("textbox", name="Enter Your Name *").first.click()
+    page.get_by_role("textbox", name="Enter Your Name *").first.fill("Dhinesh Test one")
+    page.get_by_role("textbox", name="Enter Your Age").first.click()
+    page.get_by_role("textbox", name="Enter Your Age").first.fill("12")
+    page.get_by_role("combobox").nth(1).select_option("male")
+    page.get_by_role("textbox", name="Enter Your Name *").nth(1).click()
+    page.get_by_role("textbox", name="Enter Your Name *").nth(1).fill("Dhinesh two ")
+    page.get_by_role("textbox", name="Enter Your Age").nth(1).click()
+    page.get_by_role("textbox", name="Enter Your Age").nth(1).fill("12")
+    page.get_by_role("combobox").nth(3).select_option("female")
+    page.get_by_role("textbox", name="Enter Your Name *").nth(2).click()
+    page.get_by_role("textbox", name="Enter Your Name *").nth(2).fill("DHinesh test three")
+    page.get_by_role("textbox", name="Enter Your Age").nth(2).click()
+    page.get_by_role("textbox", name="Enter Your Age").nth(2).fill("25")
+    page.get_by_role("combobox").nth(5).select_option("female")
+    page.locator(".terms-container > input").check()
+    page.get_by_role("button", name="Confirm Booking").click()
+    page.locator("iframe").content_frame.locator("label:nth-child(5) > .bg-surface-25 > .relative").click()
+    with page.expect_popup() as page1_info:
+        page.locator("iframe").content_frame.get_by_role("button", name="Airtel Payments Bank Airtel").click()
+    page1 = page1_info.value
+    page1.get_by_role("button", name="Success").click()
+    with page.expect_download() as download_info:
+        page.goto("https://temple-tourism-test-frontend.vercel.app/")
+    download = download_info.value
